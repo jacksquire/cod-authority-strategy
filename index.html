@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Compounding Authority Moat · A Growth Strategy for Clients on Demand</title>
+<meta name="description" content="Turn the content Clients on Demand already makes into the answer every high-ticket prospect's AI gives them. A YouTube-to-SEO-to-AEO authority strategy." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Hanken+Grotesk:ital,wght@0,300..800;1,400..600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* --- Palette: warm broadsheet paper, deep ink, one terracotta signal --- */
+    --paper:      oklch(0.974 0.007 84);
+    --paper-2:    oklch(0.953 0.010 80);
+    --paper-3:    oklch(0.928 0.013 78);
+    --ink:        oklch(0.235 0.018 62);
+    --ink-2:      oklch(0.405 0.020 64);
+    --ink-3:      oklch(0.560 0.018 66);
+    --rule:       oklch(0.235 0.018 62 / 0.16);
+    --rule-soft:  oklch(0.235 0.018 62 / 0.08);
+    --accent:     oklch(0.558 0.142 44);
+    --accent-deep:oklch(0.470 0.130 42);
+    --accent-tint:oklch(0.558 0.142 44 / 0.10);
+
+    /* inverted (deep-ink feature sections) */
+    --dark-bg:    oklch(0.228 0.020 64);
+    --dark-bg-2:  oklch(0.270 0.022 64);
+    --dark-paper: oklch(0.948 0.012 82);
+    --dark-paper-2:oklch(0.760 0.016 78);
+    --dark-rule:  oklch(0.948 0.012 82 / 0.16);
+    --dark-accent:oklch(0.700 0.135 52);
+
+    /* --- Type --- */
+    --display: "Libre Caslon Display", Georgia, "Times New Roman", serif;
+    --sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    /* --- Fluid type scale (~1.28 ratio) --- */
+    --step--1: clamp(0.80rem, 0.77rem + 0.14vw, 0.88rem);
+    --step-0:  clamp(1.00rem, 0.96rem + 0.20vw, 1.14rem);
+    --step-1:  clamp(1.30rem, 1.20rem + 0.50vw, 1.65rem);
+    --step-2:  clamp(1.70rem, 1.50rem + 1.00vw, 2.45rem);
+    --step-3:  clamp(2.25rem, 1.85rem + 2.00vw, 3.70rem);
+    --step-4:  clamp(2.35rem, 1.05rem + 6.20vw, 6.00rem);
+
+    /* --- Spacing (4pt) --- */
+    --space-2xs: 0.5rem;
+    --space-xs:  0.75rem;
+    --space-sm:  1rem;
+    --space-md:  1.5rem;
+    --space-lg:  2rem;
+    --space-xl:  3rem;
+    --space-2xl: 4.5rem;
+    --space-3xl: clamp(4rem, 3rem + 5vw, 8rem);
+
+    --measure: 66ch;
+    --edge: clamp(1.25rem, 0.6rem + 3vw, 5.5rem);
+    --maxw: 1280px;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: hidden; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: var(--step-0);
+    font-weight: 400;
+    line-height: 1.62;
+    font-feature-settings: "kern", "liga", "calt";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  /* --- Layout primitives --- */
+  .wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--edge); }
+  .measure { max-width: var(--measure); }
+
+  section { position: relative; }
+  .band { padding-block: var(--space-3xl); }
+  .band--tight { padding-block: var(--space-2xl); }
+
+  h1, h2, h3 { font-weight: 400; margin: 0; }
+  p { margin: 0; }
+  p + p { margin-top: var(--space-sm); }
+
+  /* --- Eyebrow / kicker labels --- */
+  .kicker {
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7em;
+  }
+  .kicker::before {
+    content: "";
+    width: 1.8em;
+    height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  .kicker--plain::before { display: none; }
+
+  .sec-no {
+    font-family: var(--display);
+    font-size: var(--step-1);
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  /* --- Masthead folio --- */
+  .folio {
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: saturate(1.1);
+  }
+  .folio__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-sm);
+    padding-block: 0.85rem;
+    font-size: var(--step--1);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .folio__brand { color: var(--ink); }
+  .folio__meta { color: var(--ink-3); font-weight: 500; letter-spacing: 0.12em; }
+  @media (max-width: 620px) { .folio__meta span.hide-sm { display: none; } }
+
+  /* --- HERO --- */
+  .hero { padding-top: clamp(2.5rem, 1.5rem + 5vw, 6rem); padding-bottom: var(--space-3xl); }
+  .hero__title {
+    font-family: var(--display);
+    font-size: var(--step-4);
+    line-height: 0.96;
+    letter-spacing: -0.015em;
+    margin-top: var(--space-md);
+    max-width: 16ch;
+    overflow-wrap: break-word;
+  }
+  .hero__deck {
+    font-size: var(--step-2);
+    line-height: 1.18;
+    font-weight: 300;
+    color: var(--ink-2);
+    max-width: 24ch;
+    margin-top: var(--space-lg);
+    text-wrap: balance;
+  }
+  .hero__deck em { font-style: italic; color: var(--ink); }
+  .hero__rule { height: 1px; background: var(--rule); margin-block: var(--space-xl); }
+  .hero__lead {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    font-weight: 300;
+    max-width: 60ch;
+    color: var(--ink);
+  }
+  .hero__lead .dropcap {
+    float: left;
+    font-family: var(--display);
+    font-size: 3.6em;
+    line-height: 0.72;
+    padding-right: 0.10em;
+    margin-top: 0.06em;
+    color: var(--accent);
+  }
+  .hero__credit {
+    margin-top: var(--space-xl);
+    font-size: var(--step--1);
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+  .hero__credit strong { color: var(--ink-2); font-weight: 600; }
+
+  /* --- Generic section heading --- */
+  .sec-head { display: grid; gap: var(--space-sm); margin-bottom: var(--space-xl); }
+  .sec-head__title {
+    font-family: var(--display);
+    font-size: var(--step-3);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    max-width: 18ch;
+  }
+  .lead-para { font-size: var(--step-1); font-weight: 300; line-height: 1.5; color: var(--ink-2); max-width: 58ch; }
+
+  /* --- Two-column editorial --- */
+  .cols-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: var(--space-xl) var(--space-2xl);
+  }
+  .col-label {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-sm);
+    padding-bottom: var(--space-2xs);
+    border-bottom: 1px solid var(--rule);
+  }
+  .col-label--strength { color: var(--ink); }
+  .col-label--gap { color: var(--accent-deep); }
+  .col-body { color: var(--ink-2); max-width: 48ch; }
+  .col-body strong { color: var(--ink); font-weight: 600; }
+
+  /* --- Figures strip (audit numbers, editorial not cards) --- */
+  .figures {
+    margin-top: var(--space-2xl);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  .figure {
+    padding: var(--space-md) var(--space-md) var(--space-md) 0;
+    border-right: 1px solid var(--rule-soft);
+  }
+  .figure:last-child { border-right: 0; }
+  .figure__num {
+    font-family: var(--display);
+    font-size: var(--step-3);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    font-feature-settings: "kern", "onum", "pnum";
+  }
+  .figure__num .unit { font-size: 0.5em; color: var(--ink-3); }
+  .figure__label { font-size: var(--step--1); color: var(--ink-2); margin-top: var(--space-xs); max-width: 22ch; line-height: 1.4; }
+
+  /* --- Pull quote --- */
+  .pull {
+    font-family: var(--display);
+    font-size: var(--step-2);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    max-width: 24ch;
+    text-wrap: balance;
+  }
+  .pull .mark { color: var(--accent); }
+
+  /* --- Inverted (dark) sections --- */
+  .invert { background: var(--dark-bg); color: var(--dark-paper); }
+  .invert .kicker { color: var(--dark-accent); }
+  .invert .kicker::before { background: var(--dark-accent); }
+  .invert .sec-head__title, .invert .pull { color: var(--dark-paper); }
+  .invert .lead-para { color: var(--dark-paper-2); }
+  .invert .sec-no { color: var(--dark-accent); }
+
+  /* --- Discovery hierarchy ladder --- */
+  .ladder { display: grid; gap: 0; margin-top: var(--space-lg); counter-reset: rung; max-width: 60ch; }
+  .rung {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-md);
+    align-items: baseline;
+    padding-block: var(--space-md);
+    border-top: 1px solid var(--dark-rule);
+  }
+  .rung:last-child { border-bottom: 1px solid var(--dark-rule); }
+  .rung__n { font-family: var(--display); font-size: var(--step-2); color: var(--dark-accent); line-height: 1; }
+  .rung__name { font-size: var(--step-1); color: var(--dark-paper); font-weight: 500; }
+  .rung__desc { font-size: var(--step-0); color: var(--dark-paper-2); margin-top: 0.25em; font-weight: 300; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-lg);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--dark-rule);
+  }
+  .stat__num { font-family: var(--display); font-size: var(--step-2); color: var(--dark-paper); line-height: 1; }
+  .stat__txt { font-size: var(--step--1); color: var(--dark-paper-2); margin-top: var(--space-2xs); line-height: 1.45; max-width: 26ch; }
+
+  /* --- Flywheel diagram --- */
+  .flywheel-band { background: var(--dark-bg); color: var(--dark-paper); }
+  .flywheel {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+  @media (max-width: 880px) { .flywheel { grid-template-columns: 1fr; gap: var(--space-xl); } }
+  .flywheel > * { min-width: 0; }
+  .flywheel__svgwrap { position: relative; min-width: 0; }
+  .flywheel svg { width: 100%; max-width: 400px; height: auto; display: block; overflow: visible; margin-inline: auto; }
+  .fw-track { fill: none; stroke: var(--dark-rule); stroke-width: 1.5; }
+  .fw-arc { fill: none; stroke: var(--dark-accent); stroke-width: 2; stroke-linecap: round; }
+  .fw-node-c { fill: var(--dark-bg-2); stroke: var(--dark-accent); stroke-width: 1.5; }
+  .fw-node-label { font-family: var(--sans); font-weight: 700; font-size: 13px; letter-spacing: 0.04em; fill: var(--dark-paper); text-transform: uppercase; }
+  .fw-node-sub { font-family: var(--sans); font-weight: 400; font-size: 10.5px; letter-spacing: 0.02em; fill: var(--dark-paper-2); }
+  .fw-center { font-family: var(--display); font-size: 15px; fill: var(--dark-accent); }
+  .fw-center-sub { font-family: var(--sans); font-size: 10px; letter-spacing: 0.16em; fill: var(--dark-paper-2); text-transform: uppercase; }
+
+  .flywheel__legend { display: grid; gap: var(--space-lg); }
+  .leg__item { display: grid; grid-template-columns: auto 1fr; gap: var(--space-md); align-items: start; }
+  .leg__item > * { min-width: 0; }
+  .leg__tag {
+    font-family: var(--sans); font-size: var(--step--1); font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--dark-bg);
+    background: var(--dark-accent); padding: 0.3em 0.6em; border-radius: 2px; white-space: nowrap;
+    align-self: start; margin-top: 0.2em;
+  }
+  .leg__name { font-weight: 600; color: var(--dark-paper); }
+  .leg__desc { font-size: var(--step--1); color: var(--dark-paper-2); font-weight: 300; line-height: 1.5; }
+
+  /* --- Process / mechanics list --- */
+  .process { margin-top: var(--space-lg); counter-reset: step; max-width: 64ch; }
+  .step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-md) var(--space-lg);
+    padding-block: var(--space-md);
+    border-top: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .step:last-of-type { border-bottom: 1px solid var(--rule); }
+  .step__n { font-family: var(--display); font-size: var(--step-1); color: var(--accent); line-height: 1; min-width: 1.4ch; }
+  .step__name { font-weight: 600; color: var(--ink); }
+  .step__desc { color: var(--ink-2); font-weight: 300; margin-top: 0.15em; }
+  .result-line {
+    margin-top: var(--space-lg); font-size: var(--step-1); font-weight: 300;
+    color: var(--ink); max-width: 52ch; line-height: 1.45;
+  }
+  .result-line strong { font-weight: 600; }
+  .result-line .mark { color: var(--accent); font-style: italic; font-family: var(--display); }
+
+  /* --- Query index --- */
+  .query-index {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--space-lg) var(--space-xl);
+    margin-top: var(--space-lg);
+  }
+  .qcol__head {
+    font-size: var(--step--1); font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink); padding-bottom: var(--space-xs);
+    margin-bottom: var(--space-sm); border-bottom: 2px solid var(--accent);
+  }
+  .qcol__sub { display:block; font-weight: 500; letter-spacing: 0.02em; text-transform: none; color: var(--ink-3); font-size: 0.92em; margin-top: 0.3em; }
+  .qlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .qlist li {
+    font-family: var(--display); font-size: var(--step-0); color: var(--ink-2);
+    padding-block: 0.6rem; border-top: 1px solid var(--rule-soft); line-height: 1.3;
+  }
+  .qlist li::before { content: "“"; color: var(--accent); margin-right: 0.05em; }
+  .qlist li::after { content: "”"; color: var(--accent); }
+
+  /* --- Playbook discipline cards (flat, no slop) --- */
+  .discipline { margin-top: var(--space-2xl); display: grid; gap: var(--space-xl); }
+  .disc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-lg) var(--space-2xl); }
+  .disc__h { font-weight: 700; color: var(--ink); margin-bottom: var(--space-2xs); font-size: var(--step-0); }
+  .disc__p { color: var(--ink-2); font-weight: 300; font-size: var(--step--1); line-height: 1.55; max-width: 42ch; }
+  .disc__p strong { color: var(--ink); font-weight: 600; }
+
+  /* --- Spearhead list --- */
+  .spear { margin-top: var(--space-lg); display: grid; gap: 0; max-width: 64ch; }
+  .spear__item { padding-block: var(--space-md); border-top: 1px solid var(--rule); }
+  .spear__item:last-child { border-bottom: 1px solid var(--rule); }
+  .spear__h { font-family: var(--display); font-size: var(--step-1); color: var(--ink); line-height: 1.1; }
+  .spear__p { color: var(--ink-2); font-weight: 300; margin-top: var(--space-2xs); max-width: 56ch; }
+
+  /* --- Measurement --- */
+  .measure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-xl) var(--space-2xl); margin-top: var(--space-lg); }
+  .m-block__h { font-size: var(--step--1); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: var(--space-sm); }
+  .m-block__b { color: var(--ink-2); font-weight: 300; max-width: 44ch; }
+  .m-block__b strong { color: var(--ink); font-weight: 600; }
+  .tool-list { list-style: none; margin: var(--space-sm) 0 0; padding: 0; display: grid; gap: var(--space-2xs); }
+  .tool-list li { color: var(--ink-2); font-size: var(--step--1); padding-left: 1.1em; position: relative; }
+  .tool-list li::before { content: "–"; position: absolute; left: 0; color: var(--accent); }
+  .tool-list strong { color: var(--ink); font-weight: 600; }
+
+  /* --- Roadmap timeline --- */
+  .roadmap { margin-top: var(--space-lg); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0; border-top: 1px solid var(--dark-rule); }
+  .phase { padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; border-right: 1px solid var(--dark-rule); }
+  .phase:last-child { border-right: 0; }
+  @media (max-width: 760px) {
+    .phase { border-right: 0; border-bottom: 1px solid var(--dark-rule); padding-right: 0; }
+    .phase:last-child { border-bottom: 0; }
+  }
+  .phase__tag { font-size: var(--step--1); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dark-accent); }
+  .phase__wk { font-size: var(--step--1); color: var(--dark-paper-2); margin-top: 0.2em; }
+  .phase__h { font-family: var(--display); font-size: var(--step-1); color: var(--dark-paper); margin-top: var(--space-sm); line-height: 1.05; }
+  .phase__p { color: var(--dark-paper-2); font-weight: 300; font-size: var(--step--1); margin-top: var(--space-xs); line-height: 1.55; max-width: 34ch; }
+
+  /* --- Why / close --- */
+  .reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-xl) var(--space-2xl); margin-top: var(--space-lg); }
+  .reason__n { font-family: var(--display); font-size: var(--step-1); color: var(--accent); }
+  .reason__p { color: var(--ink-2); font-weight: 300; margin-top: var(--space-2xs); max-width: 38ch; }
+  .reason__p strong { color: var(--ink); font-weight: 600; }
+
+  .close-line {
+    font-family: var(--display); font-size: var(--step-3); line-height: 1.06;
+    letter-spacing: -0.01em; max-width: 22ch; margin-top: var(--space-md);
+  }
+  .close-line .mark { color: var(--accent); }
+
+  /* --- Footer --- */
+  .foot { border-top: 1px solid var(--rule); margin-top: var(--space-3xl); padding-block: var(--space-2xl) var(--space-xl); }
+  .foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-lg); align-items: baseline; }
+  .foot__brand { font-family: var(--display); font-size: var(--step-1); color: var(--ink); }
+  .foot__by { font-size: var(--step--1); color: var(--ink-3); letter-spacing: 0.04em; }
+  .foot__by strong { color: var(--ink-2); font-weight: 600; }
+  .sources { margin-top: var(--space-xl); font-size: var(--step--1); color: var(--ink-3); line-height: 1.6; max-width: 80ch; }
+  .sources b { color: var(--ink-2); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.92em; }
+
+  /* --- Reveal animation --- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .stagger > * { opacity: 0; transform: translateY(14px); transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+  .stagger.in > * { opacity: 1; transform: none; }
+  .stagger.in > *:nth-child(1){ transition-delay: 0.00s; }
+  .stagger.in > *:nth-child(2){ transition-delay: 0.07s; }
+  .stagger.in > *:nth-child(3){ transition-delay: 0.14s; }
+  .stagger.in > *:nth-child(4){ transition-delay: 0.21s; }
+  .stagger.in > *:nth-child(5){ transition-delay: 0.28s; }
+  .stagger.in > *:nth-child(6){ transition-delay: 0.35s; }
+  .stagger.in > *:nth-child(7){ transition-delay: 0.42s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .stagger > * { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* hero load */
+  .hero .anim { opacity: 0; transform: translateY(20px); animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) forwards; }
+  .hero .anim.d1 { animation-delay: 0.05s; }
+  .hero .anim.d2 { animation-delay: 0.18s; }
+  .hero .anim.d3 { animation-delay: 0.31s; }
+  .hero .anim.d4 { animation-delay: 0.46s; }
+  .hero .anim.d5 { animation-delay: 0.60s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .hero .anim { opacity: 1; transform: none; animation: none; } }
+</style>
+</head>
+<body>
+
+<!-- ===== Folio masthead ===== -->
+<header class="folio">
+  <div class="wrap folio__row">
+    <span class="folio__brand">Clients&nbsp;on&nbsp;Demand</span>
+    <span class="folio__meta">Growth Strategy Brief&nbsp;<span class="hide-sm">· YouTube · SEO · AEO · June 2026</span></span>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero wrap" aria-label="Introduction">
+  <p class="kicker anim d1">A Growth Strategy for Clients on Demand</p>
+  <h1 class="hero__title anim d2">The Compounding Authority Moat</h1>
+  <p class="hero__deck anim d3">Turn the content you <em>already make</em> into the answer every high-ticket prospect's AI gives them.</p>
+  <div class="hero__rule anim d4"></div>
+  <p class="hero__lead anim d4"><span class="dropcap">C</span>lients on Demand already produces more content than 99% of its market, and captures almost none of its compounding value. The opportunity isn't to make more. It's to turn nine years of existing assets into an owned discovery and AI-citation layer that compounds for free, and to claim the high-ticket-client answer territory in AI search before a competitor does.</p>
+  <p class="hero__credit anim d5">Prepared by <strong>Outrider Digital</strong> &nbsp;·&nbsp; A strategy outline, not a sales pitch</p>
+</section>
+
+<!-- ===== I. Where COD stands today ===== -->
+<section class="band wrap" aria-label="Where Clients on Demand stands today">
+  <div class="sec-head reveal">
+    <span class="kicker kicker--plain"><span class="sec-no">I</span>&nbsp;&nbsp;The Honest Snapshot</span>
+    <h2 class="sec-head__title">A paid-ads engine sitting on a content asset it doesn't monetise for discovery.</h2>
+  </div>
+
+  <div class="cols-2 reveal">
+    <div>
+      <div class="col-label col-label--strength">The strength</div>
+      <p class="col-body">A nine-year content vault almost nobody in the category can match. <strong>327 podcast episodes</strong>, twice weekly, 4.9★. Two YouTube channels. A library of webinars and proven, high-converting frameworks behind $100M+ in client revenue and 6,200+ clients.</p>
+    </div>
+    <div>
+      <div class="col-label col-label--gap">The gap</div>
+      <p class="col-body">Almost none of it is built to be <strong>found</strong>. The footprint is branded only. Discovery is rented through paid ads, not owned through search and AI citation. The expensive part (authority, methodology, proof) is done. What's missing is structure.</p>
+    </div>
+  </div>
+
+  <div class="figures stagger reveal" role="list" aria-label="Current footprint figures">
+    <div class="figure" role="listitem">
+      <div class="figure__num">4.9<span class="unit">K</span></div>
+      <div class="figure__label">monthly site visits, and trending down</div>
+    </div>
+    <div class="figure" role="listitem">
+      <div class="figure__num">19</div>
+      <div class="figure__label">ranking keywords, nearly all branded</div>
+    </div>
+    <div class="figure" role="listitem">
+      <div class="figure__num">5</div>
+      <div class="figure__label">blog posts, all published in one 3-day window</div>
+    </div>
+    <div class="figure" role="listitem">
+      <div class="figure__num">0</div>
+      <div class="figure__label">non-brand presence for the terms buyers search</div>
+    </div>
+  </div>
+
+  <p class="pull reveal" style="margin-top: var(--space-2xl);">Discovery today is <span class="mark">rented</span>, not owned.</p>
+</section>
+
+<!-- ===== II. The 2026 reality (inverted) ===== -->
+<section class="band invert" aria-label="The 2026 reality">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker kicker--plain"><span class="sec-no">II</span>&nbsp;&nbsp;The 2026 Reality</span>
+      <h2 class="sec-head__title">Getting found is a hierarchy now, and it starts above search.</h2>
+      <p class="lead-para">Keywords still help engines understand content. Satisfaction decides whether they keep showing it, and AI answer engines have become the new top of funnel.</p>
+    </div>
+
+    <div class="ladder stagger reveal" role="list">
+      <div class="rung" role="listitem">
+        <div class="rung__n">1</div>
+        <div>
+          <div class="rung__name">Satisfaction</div>
+          <div class="rung__desc">YouTube now weights watch time by post-watch satisfaction: did they get what they expected, keep watching, come back.</div>
+        </div>
+      </div>
+      <div class="rung" role="listitem">
+        <div class="rung__n">2</div>
+        <div>
+          <div class="rung__name">Packaging</div>
+          <div class="rung__desc">Thumbnail, title, topic. Combinations are A/B-tested automatically, with traffic routed to the winner inside the first 48 hours.</div>
+        </div>
+      </div>
+      <div class="rung" role="listitem">
+        <div class="rung__n">3</div>
+        <div>
+          <div class="rung__name">Search</div>
+          <div class="rung__desc">Still the engine for tutorials, how-tos, and B2B education, the exact register COD's buyers research in.</div>
+        </div>
+      </div>
+      <div class="rung" role="listitem">
+        <div class="rung__n">4</div>
+        <div>
+          <div class="rung__name">AI recommendations</div>
+          <div class="rung__desc">Search now feeds AI answers. A video that ranks for a query later gets cited in AI Overviews, Perplexity, and ChatGPT.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-row stagger reveal" role="list">
+      <div role="listitem">
+        <div class="stat__num">29.5%</div>
+        <div class="stat__txt">of Google AI Overview citations point to YouTube, the #1 cited domain, ahead of every other source.</div>
+      </div>
+      <div role="listitem">
+        <div class="stat__num">25%</div>
+        <div class="stat__txt">surge in YouTube citations inside AI Overviews since January 2025.</div>
+      </div>
+      <div role="listitem">
+        <div class="stat__num">73%</div>
+        <div class="stat__txt">of B2B buyers now use AI tools during research, making AI visibility a leading indicator of pipeline.</div>
+      </div>
+    </div>
+
+    <p class="pull reveal" style="margin-top: var(--space-2xl); color: var(--dark-paper);">No one owns <span class="mark" style="color:var(--dark-accent);">“how to get high-ticket clients”</span> in AI answers yet. That window is COD's to take.</p>
+  </div>
+</section>
+
+<!-- ===== III. The strategy: flywheel (inverted) ===== -->
+<section class="band flywheel-band" aria-label="The strategy: the Compounding Authority Moat">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker kicker--plain"><span class="sec-no">III</span>&nbsp;&nbsp;The Strategy</span>
+      <h2 class="sec-head__title">The Compounding Authority Moat</h2>
+      <p class="lead-para">One flywheel, fed by assets that already exist. Record or repurpose once; the system turns each asset into many, across video, web, and AI.</p>
+    </div>
+
+    <div class="flywheel reveal">
+      <div class="flywheel__svgwrap">
+        <svg viewBox="0 0 420 420" role="img" aria-label="Flywheel: existing assets feed YouTube, which feeds Google SEO, which feeds AEO, looping back">
+          <circle class="fw-track" cx="210" cy="210" r="150" />
+          <!-- three arcs between nodes -->
+          <path class="fw-arc" d="M 210 60 A 150 150 0 0 1 339.9 285" />
+          <path class="fw-arc" d="M 339.9 285 A 150 150 0 0 1 80.1 285" />
+          <path class="fw-arc" d="M 80.1 285 A 150 150 0 0 1 210 60" />
+          <!-- arrowheads -->
+          <path d="M 339.9 285 l -2 -13 l 12 6 z" fill="var(--dark-accent)" transform="rotate(28 339.9 285)"/>
+          <path d="M 80.1 285 l -2 -13 l 12 6 z" fill="var(--dark-accent)" transform="rotate(152 80.1 285)"/>
+          <path d="M 210 60 l -2 -13 l 12 6 z" fill="var(--dark-accent)" transform="rotate(270 210 60)"/>
+
+          <!-- center -->
+          <text class="fw-center-sub" x="210" y="196" text-anchor="middle">Existing assets in</text>
+          <text class="fw-center" x="210" y="222" text-anchor="middle" font-style="italic">compound out</text>
+
+          <!-- nodes -->
+          <g>
+            <circle class="fw-node-c" cx="210" cy="60" r="44" />
+            <text class="fw-node-label" x="210" y="56" text-anchor="middle">YouTube</text>
+            <text class="fw-node-sub" x="210" y="72" text-anchor="middle">discovery</text>
+          </g>
+          <g>
+            <circle class="fw-node-c" cx="339.9" cy="285" r="44" />
+            <text class="fw-node-label" x="339.9" y="281" text-anchor="middle">Google</text>
+            <text class="fw-node-sub" x="339.9" y="297" text-anchor="middle">compounding</text>
+          </g>
+          <g>
+            <circle class="fw-node-c" cx="80.1" cy="285" r="44" />
+            <text class="fw-node-label" x="80.1" y="281" text-anchor="middle">AEO</text>
+            <text class="fw-node-sub" x="80.1" y="297" text-anchor="middle">the AI answer</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="flywheel__legend stagger">
+        <div class="leg__item">
+          <span class="leg__tag">YouTube</span>
+          <div>
+            <div class="leg__name">Acquisition</div>
+            <div class="leg__desc">High-intent buyers searching for an answer find a COD video that answers exactly their question.</div>
+          </div>
+        </div>
+        <div class="leg__item">
+          <span class="leg__tag">Google</span>
+          <div>
+            <div class="leg__name">Scale</div>
+            <div class="leg__desc">Each video becomes a companion article and a video-carousel result, ranking twice and building domain-level topical authority.</div>
+          </div>
+        </div>
+        <div class="leg__item">
+          <span class="leg__tag">AEO</span>
+          <div>
+            <div class="leg__name">The moat</div>
+            <div class="leg__desc">Structured, answer-first, entity-rich content becomes the source AI engines quote when a prospect asks how to get high-ticket clients.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== IV. The mechanics ===== -->
+<section class="band wrap" aria-label="The mechanics">
+  <div class="sec-head reveal">
+    <span class="kicker kicker--plain"><span class="sec-no">IV</span>&nbsp;&nbsp;The Mechanics</span>
+    <h2 class="sec-head__title">One asset, many compounding outputs.</h2>
+    <p class="lead-para">The repurposing engine that makes “create once” real, most of it sourced from podcast episodes and webinars COD has already recorded.</p>
+  </div>
+
+  <div class="process stagger reveal">
+    <div class="step"><div class="step__n">1</div><div><div class="step__name">Source</div><div class="step__desc">A tight 8–12 minute video answering one buyer query, often already covered in an existing episode or webinar segment.</div></div></div>
+    <div class="step"><div class="step__n">2</div><div><div class="step__name">Clean the transcript</div><div class="step__desc">Descript or Whisper. The transcript becomes the source of truth for everything downstream.</div></div></div>
+    <div class="step"><div class="step__n">3</div><div><div class="step__name">Companion article</div><div class="step__desc">Expand it into a 1,200–1,500 word post on COD's own domain, targeting the same query.</div></div></div>
+    <div class="step"><div class="step__n">4</div><div><div class="step__name">Embed the video</div><div class="step__desc">Dwell-time boost plus dual ranking: the article in organic results and the video in the carousel for the same query.</div></div></div>
+    <div class="step"><div class="step__n">5</div><div><div class="step__name">Schema</div><div class="step__desc">VideoObject structured data on the embedding page, plus FAQ schema built from real buyer objections.</div></div></div>
+    <div class="step"><div class="step__n">6</div><div><div class="step__name">Clips &amp; FAQ</div><div class="step__desc">Three to five social cuts from the chapters; an on-page FAQ block answering the objections buyers actually raise.</div></div></div>
+  </div>
+
+  <p class="result-line reveal"><strong>Result per asset:</strong> two SERP placements, an <span class="mark">AI-citable answer</span>, and a half-dozen social touches, from a single recording.</p>
+</section>
+
+<!-- ===== V. The playbook for COD's audience ===== -->
+<section class="band wrap" style="background: var(--paper-2);" aria-label="The playbook for COD's audience">
+  <div class="sec-head reveal">
+    <span class="kicker kicker--plain"><span class="sec-no">V</span>&nbsp;&nbsp;The Playbook</span>
+    <h2 class="sec-head__title">Mapped to the buyers COD actually sells to.</h2>
+    <p class="lead-para">Coaches, consultants, experts and course creators: expert-first, “don't want to be salesy,” stuck in feast-or-famine. Map a video to every question on their path to a high-ticket coach.</p>
+  </div>
+
+  <div class="query-index reveal">
+    <div class="qcol">
+      <div class="qcol__head">Problem-aware<span class="qcol__sub">don't know the fix yet</span></div>
+      <ul class="qlist">
+        <li>why can't I get coaching clients</li>
+        <li>I'm a great coach but no one's buying</li>
+        <li>getting on calls but no one converts</li>
+        <li>how to get consistent consulting clients</li>
+      </ul>
+    </div>
+    <div class="qcol">
+      <div class="qcol__head">Solution-aware<span class="qcol__sub">know they need a system</span></div>
+      <ul class="qlist">
+        <li>how to get high-ticket coaching clients</li>
+        <li>best funnel for high-ticket coaching</li>
+        <li>how to price a high-ticket program</li>
+        <li>how to run paid ads for coaching</li>
+      </ul>
+    </div>
+    <div class="qcol">
+      <div class="qcol__head">Sales-skill-aware<span class="qcol__sub">one specific bottleneck</span></div>
+      <ul class="qlist">
+        <li>high-ticket sales call script</li>
+        <li>how to handle price objections</li>
+        <li>how to sell without being salesy</li>
+        <li>how to close on a discovery call</li>
+      </ul>
+    </div>
+    <div class="qcol">
+      <div class="qcol__head">AI queries<span class="qcol__sub">the AEO layer</span></div>
+      <ul class="qlist">
+        <li>best system to get high-ticket clients</li>
+        <li>how do coaches get clients without social</li>
+        <li>paid ads or organic for coaching</li>
+        <li>how long to get high-ticket clients</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="discipline reveal">
+    <div class="disc-grid">
+      <div><div class="disc__h">One query per video</div><div class="disc__p">Stated literally in the title, keyword front-loaded, under 60 characters. <strong>“How to get high-ticket clients”</strong> beats “everything about client acquisition.”</div></div>
+      <div><div class="disc__h">Answer-first</div><div class="disc__p">Deliver the payoff in the first 30–60 seconds. No “welcome back.” It lifts retention <strong>and</strong> hands AI engines a clean answer to extract.</div></div>
+      <div><div class="disc__h">Entity-rich scripting</div><div class="disc__p">Name the methodology, the tools, the frameworks, the real client results. <strong>Entities</strong> are how AI engines decide to attribute the answer to COD.</div></div>
+      <div><div class="disc__h">Chapters as H2s</div><div class="disc__p">Script chapters first. Each becomes a Google “Key Moment,” a YouTube index surface, and the structure of the companion article.</div></div>
+      <div><div class="disc__h">Architecture by stage</div><div class="disc__p">A playlist per buyer stage. The algorithm reads playlists as topical clusters. High-intent binge behavior compounds authority for the whole cluster.</div></div>
+      <div><div class="disc__h">Cadence that compounds</div><div class="disc__p">One video a week on the tight niche beats three on scattered topics. The 2026 micro-niche update rewards <strong>topical consistency</strong> over volume.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VI. The AEO land-grab ===== -->
+<section class="band wrap" aria-label="The AEO land-grab">
+  <div class="sec-head reveal">
+    <span class="kicker kicker--plain"><span class="sec-no">VI</span>&nbsp;&nbsp;The Spearhead</span>
+    <h2 class="sec-head__title">Become the cited answer, before anyone else does.</h2>
+    <p class="lead-para">The fastest path to a visible, defensible win: own the high-ticket-client query cluster in AI answers.</p>
+  </div>
+
+  <div class="spear stagger reveal">
+    <div class="spear__item"><div class="spear__h">The flagship master class</div><p class="spear__p">One 20–40 minute video, “How to Get High-Ticket Clients (2026),” fully chaptered, transcript published to the site, with the definitive 50-word answer in the first line of the description and article.</p></div>
+    <div class="spear__item"><div class="spear__h">Satellite videos</div><p class="spear__p">Five to ten shorter videos, each owning a single sub-question in the buyer journey, all held to the same structural discipline.</p></div>
+    <div class="spear__item"><div class="spear__h">Companion articles</div><p class="spear__p">Transcript-based, on COD's own domain, with FAQ schema and outbound citations to credible sources.</p></div>
+    <div class="spear__item"><div class="spear__h">Third-party placement</div><p class="spear__p">Get COD into “best high-ticket coaching programs” roundups. Listicles account for around 42% of brand citations in AI answers, and being on other people's lists matters as much as your own content.</p></div>
+    <div class="spear__item"><div class="spear__h">Entity build-out</div><p class="spear__p">Brand, founder, methodology and named results appearing consistently across transcript, description and companion content, plus guest and podcast appearances that build the web-wide entity signal.</p></div>
+  </div>
+
+  <p class="pull reveal" style="margin-top: var(--space-2xl);">AI citations track <span class="mark">structure and clarity</span>, not views, likes, or subscribers. This is a discipline game COD can win quickly.</p>
+</section>
+
+<!-- ===== VII. Measurement ===== -->
+<section class="band wrap" style="background: var(--paper-2);" aria-label="Measurement">
+  <div class="sec-head reveal">
+    <span class="kicker kicker--plain"><span class="sec-no">VII</span>&nbsp;&nbsp;Measurement</span>
+    <h2 class="sec-head__title">Treat AI visibility like a pipeline metric.</h2>
+  </div>
+
+  <div class="measure-grid reveal">
+    <div class="m-block">
+      <div class="m-block__h">The core metric</div>
+      <p class="m-block__b"><strong>AI Share of Voice</strong>: COD brand mentions ÷ total category mentions across a tracked prompt set. The category average sits near 17%; that's the baseline to beat.</p>
+    </div>
+    <div class="m-block">
+      <div class="m-block__h">The method</div>
+      <p class="m-block__b">A set of <strong>30–100 prompts</strong> mirroring how buyers research the category, run weekly against ChatGPT, Perplexity, and Google AI Overviews. Track mention rate, citation position, sentiment, and competitor share.</p>
+    </div>
+    <div class="m-block">
+      <div class="m-block__h">The tooling</div>
+      <ul class="tool-list">
+        <li><strong>Profound</strong>: B2B, 10+ engines, prompt discovery</li>
+        <li><strong>OtterlyAI</strong>: lightweight, strong on YouTube citations</li>
+        <li><strong>AthenaHQ</strong>: brand + revenue integration</li>
+        <li><strong>Semrush / Ahrefs</strong>: AI Overview modules in the existing SEO workflow</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIII. Roadmap (inverted) ===== -->
+<section class="band invert" aria-label="The 90-day roadmap">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker kicker--plain"><span class="sec-no">VIII</span>&nbsp;&nbsp;The First 90 Days</span>
+      <h2 class="sec-head__title">Quick win first, engine second, moat third.</h2>
+    </div>
+
+    <div class="roadmap stagger reveal">
+      <div class="phase">
+        <div class="phase__tag">Phase 1</div>
+        <div class="phase__wk">Weeks 1–4</div>
+        <div class="phase__h">Land-grab spearhead</div>
+        <p class="phase__p">Flagship master class, companion article, schema, and a measurement baseline. One defensible AI-answer win.</p>
+      </div>
+      <div class="phase">
+        <div class="phase__tag">Phase 2</div>
+        <div class="phase__wk">Weeks 5–9</div>
+        <div class="phase__h">The engine</div>
+        <p class="phase__p">Stand up the repurposing pipeline; ship the first 6–8 query-mapped videos and articles from existing material; playlists in place.</p>
+      </div>
+      <div class="phase">
+        <div class="phase__tag">Phase 3</div>
+        <div class="phase__wk">Weeks 10–13</div>
+        <div class="phase__h">The moat</div>
+        <p class="phase__p">Roundup placements, entity build-out, schema across the cluster, weekly AI Share-of-Voice tracking. The loop runs on minimal net-new production.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== IX. Why this, why now + close ===== -->
+<section class="band wrap" aria-label="Why this, why now">
+  <div class="sec-head reveal">
+    <span class="kicker kicker--plain"><span class="sec-no">IX</span>&nbsp;&nbsp;Why This, Why Now</span>
+  </div>
+
+  <div class="reasons reveal">
+    <div><div class="reason__n">01</div><p class="reason__p"><strong>It respects the brand.</strong> Not a content treadmill, just leverage on content that already exists, running alongside paid ads.</p></div>
+    <div><div class="reason__n">02</div><p class="reason__p"><strong>It closes an expensive gap.</strong> Discovery is 100% rented today; this makes it an owned, compounding asset.</p></div>
+    <div><div class="reason__n">03</div><p class="reason__p"><strong>The territory is unclaimed.</strong> No entity owns the high-ticket-client answer in AI search, and that won't last.</p></div>
+    <div><div class="reason__n">04</div><p class="reason__p"><strong>The hard part is done.</strong> Authority, methodology and proof already exist. What remains is structure and distribution.</p></div>
+  </div>
+
+  <p class="close-line reveal">The content is already made. The only question is who <span class="mark">owns the answer.</span></p>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="foot wrap">
+  <div class="foot__row">
+    <div class="foot__brand">Clients on Demand</div>
+    <div class="foot__by">Strategy brief prepared by <strong>Outrider Digital</strong> · June 2026</div>
+  </div>
+  <p class="sources"><b>Sources</b> &nbsp; OtterlyAI 2026 YouTube AI Citation Study · BrightEdge / Search Engine Land AI Overview citation data · Princeton & Georgia Tech GEO research (arXiv:2311.09735) · AthenaHQ State of AI Search 2026 · VidIQ and Learning Revolution 2026 YouTube algorithm guides · SimilarWeb traffic estimates. Figures are directional and current as of mid-2026.</p>
+</footer>
+
+<script>
+  // Staggered scroll reveals
+  (function () {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const targets = document.querySelectorAll('.reveal, .stagger');
+    if (reduce || !('IntersectionObserver' in window)) {
+      targets.forEach(function (t) { t.classList.add('in'); });
+      return;
+    }
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(function (t) { io.observe(t); });
+  })();
+</script>
+</body>
+</html>
